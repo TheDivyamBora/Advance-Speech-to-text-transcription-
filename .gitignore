@@ -1,0 +1,6 @@
+node_modules/
+server/*.db
+server/*.db-wal
+server/*.db-shm
+server/models/
+.DS_Store

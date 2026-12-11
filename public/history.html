@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History — VaakLipi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span>VaakLipi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/recorder.html" class="nav-link">Recorder</a>
+        <a href="/history.html" class="nav-link active">History</a>
+        <a href="/about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Saved Transcripts</h1>
+          <p>Search, open, edit, export, or delete notes saved in your SQLite database.</p>
+        </div>
+        <a href="/recorder.html" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+          New Recording
+        </a>
+      </div>
+
+      <div id="serverErrorBanner" class="banner banner-error hidden" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <div id="serverErrorText">Could not connect to the backend server. Please verify that the Express server is running with <code>npm start</code>.</div>
+      </div>
+
+      <div class="history-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Transcript views">
+          <button class="filter-tab active js-view-tab" type="button" data-view="all" role="tab" aria-selected="true">
+            All <span id="countAll" class="filter-count">0</span>
+          </button>
+          <button class="filter-tab js-view-tab" type="button" data-view="recents" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Recents <span id="countRecents" class="filter-count">0</span>
+          </button>
+          <button class="filter-tab js-view-tab" type="button" data-view="starred" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            Starred <span id="countStarred" class="filter-count">0</span>
+          </button>
+          <button class="filter-tab js-view-tab" type="button" data-view="trash" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+            Recycle Bin <span id="countTrash" class="filter-count">0</span>
+          </button>
+        </div>
+
+        <button id="emptyTrashBtn" class="btn btn-danger btn-sm empty-btn-hidden" type="button">
+          Empty Recycle Bin
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" class="input search-input" type="search" placeholder="Search transcripts by title or words..." aria-label="Search transcripts" />
+        </div>
+      </div>
+
+      <div id="historyContainer"></div>
+    </div>
+  </main>
+
+  <!-- View / Edit Modal -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitleHeading">
+    <div class="card modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitleHeading">Edit Transcript</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label for="modalTitleInput" class="field-label">Title</label>
+        <input id="modalTitleInput" class="input" type="text" maxlength="120" />
+      </div>
+
+      <div class="field-group">
+        <label for="modalContentInput" class="field-label">Transcript Content</label>
+        <textarea id="modalContentInput" class="transcript-box" style="min-height: 240px;"></textarea>
+      </div>
+
+      <div id="modalMetaInfo" class="history-meta" style="margin-bottom: 0;"></div>
+
+      <div class="modal-footer">
+        <div class="action-group">
+          <button id="modalDownloadTxtBtn" class="btn btn-secondary btn-sm" type="button">Download .txt</button>
+          <button id="modalDownloadPdfBtn" class="btn btn-secondary btn-sm" type="button">Download .pdf</button>
+          <a id="openInRecorderLink" href="/recorder.html" class="btn btn-secondary btn-sm">Open in Recorder</a>
+        </div>
+
+        <div class="action-group">
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="saveModalBtn" class="btn btn-primary" type="button">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>VaakLipi · College Minor Project</span>
+      <span>Built with Web Speech API, Express &amp; SQLite (Best in Chrome or Edge)</span>
+    </div>
+  </footer>
+
+  <script src="/js/export.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

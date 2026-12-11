@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaakLipi — Speech to Text Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span>VaakLipi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="/index.html" class="nav-link active">Home</a>
+        <a href="/recorder.html" class="nav-link">Recorder</a>
+        <a href="/history.html" class="nav-link">History</a>
+        <a href="/about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Live Microphone + Audio/Video File Transcription</span>
+          <h1>Turn spoken notes and recordings into editable text.</h1>
+          <p class="hero-lead">
+            VaakLipi listens through your microphone using the browser's Web Speech API, transcribes uploaded audio and video files locally with Whisper, and saves every transcript to a local SQLite database.
+          </p>
+          <div class="hero-actions">
+            <a href="/recorder.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+              Start Recording
+            </a>
+            <a href="/history.html" class="btn btn-secondary btn-lg">View Saved Transcripts</a>
+          </div>
+        </div>
+
+        <div class="card hero-preview" aria-label="Example transcript card">
+          <div class="preview-header">
+            <span class="status-pill">
+              <span class="dot"></span>
+              Live Preview
+              <span class="preview-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </span>
+            <span>English (India) · 00:42</span>
+          </div>
+          <p class="preview-lines">
+            <span id="heroPreviewText">"In today's seminar we covered lexical analysis and syntax trees. Make sure to submit the lab assignment before Friday."</span><span class="preview-cursor" aria-hidden="true"></span>
+          </p>
+          <div class="preview-meta">
+            <span class="tag">Say "full stop" → .</span>
+            <span class="tag">Say "comma" → ,</span>
+            <span class="tag">Say "new line" → ↵</span>
+            <span class="tag">Export .txt / .pdf</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>What you can do with VaakLipi</h2>
+          <p>Designed for lectures, interview notes, and quick drafts without paid external APIs.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              </svg>
+            </div>
+            <h3>Live Speech Recognition</h3>
+            <p>Start, pause, resume, or stop anytime. Words appear in real time as you speak, with keyboard shortcut Ctrl + Space.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <h3>Multilingual Input</h3>
+            <p>Switch easily between English (India), English (US), Hindi, Marathi, Tamil, Telugu, Bengali, and more.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </div>
+            <h3>Voice Punctuation &amp; Editing</h3>
+            <p>Speak commands like "full stop", "comma", "question mark", or "new line", then refine any word directly in the text box.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+            </div>
+            <h3>Saved Local History</h3>
+            <p>Store transcripts with a title and timestamp in SQLite. Search, reopen, edit, or delete entries from the History page.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h3>One-Click Export</h3>
+            <p>Copy text to your clipboard or download clean .txt and .pdf files ready for notes and submissions.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+            </div>
+            <h3>Audio &amp; Video File Upload</h3>
+            <p>Upload MP3, WAV, M4A, MP4, or WebM files to extract and transcribe speech locally without any paid external API.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="homeRecentsSection" class="hidden" style="margin-top: 2.25rem;">
+        <div class="section-heading" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem;">
+          <div>
+            <h2>Recent Transcripts</h2>
+            <p>Jump back into your latest or starred notes.</p>
+          </div>
+          <div class="action-group">
+            <a href="/history.html?view=recents" class="btn btn-secondary btn-sm">All Recents</a>
+            <a href="/history.html?view=starred" class="btn btn-secondary btn-sm">Starred</a>
+            <a href="/history.html?view=trash" class="btn btn-secondary btn-sm">Recycle Bin</a>
+          </div>
+        </div>
+        <div id="homeRecentsGrid" class="history-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>VaakLipi · College Minor Project</span>
+      <span>Built with Web Speech API, Express &amp; SQLite (Best in Chrome or Edge)</span>
+    </div>
+  </footer>
+  <script src="/js/home.js"></script>
+</body>
+</html>

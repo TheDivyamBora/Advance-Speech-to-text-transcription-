@@ -1,0 +1,21 @@
+{
+  "name": "vaaklipi",
+  "version": "1.0.0",
+  "description": "VaakLipi - A clean Speech-to-Text web application using Web Speech API, Express, and SQLite.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "keywords": [
+    "speech-to-text",
+    "web-speech-api",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2"
+  }
+}

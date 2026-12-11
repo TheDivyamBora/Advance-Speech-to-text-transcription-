@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recorder — VaakLipi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+        </span>
+        <span>VaakLipi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/recorder.html" class="nav-link active">Recorder</a>
+        <a href="/history.html" class="nav-link">History</a>
+        <a href="/about.html" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Speech Recorder</h1>
+          <p>Dictate live with your microphone or upload an audio or video file to transcribe.</p>
+        </div>
+        <button id="newNoteBtn" class="btn btn-secondary btn-sm" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          New Transcript
+        </button>
+      </div>
+
+      <!-- Browser / Permission error banners -->
+      <div id="compatBanner" class="banner banner-warn hidden" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <div>
+          <strong>Browser Not Supported for Live Dictation:</strong> Your browser does not support the Web Speech API. Please open VaakLipi in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> to record speech. You can still type, edit, save, and download text below.
+        </div>
+      </div>
+
+      <div id="micErrorBanner" class="banner banner-error hidden" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <div id="micErrorText"></div>
+      </div>
+
+      <div class="recorder-layout">
+        <!-- Left Controls Panel -->
+        <aside class="card controls-panel">
+          <div class="mode-tabs" role="tablist" aria-label="Input source">
+            <button id="micTabBtn" class="mode-tab active" type="button" role="tab" aria-selected="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              </svg>
+              Microphone
+            </button>
+            <button id="mediaTabBtn" class="mode-tab" type="button" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+              Audio / Video
+            </button>
+          </div>
+
+          <div id="micModePanel" class="mode-panel">
+            <div class="mic-stage" id="micStage">
+              <div class="mic-ring-wrap">
+                <span class="mic-pulse" aria-hidden="true"></span>
+                <span class="mic-pulse delay" aria-hidden="true"></span>
+                <button id="micBtn" class="mic-btn" type="button" aria-label="Start recording">
+                  <svg id="micIconReady" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                  <svg id="micIconStop" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                  </svg>
+                </button>
+              </div>
+
+              <canvas id="audioWaveCanvas" class="audio-wave-canvas" width="440" height="84" aria-hidden="true"></canvas>
+
+              <div id="micStatusText" class="mic-status-text">Ready to record</div>
+              <div class="mic-hint">Press <span class="kbd">Ctrl</span> + <span class="kbd">Space</span> to start or stop</div>
+            </div>
+
+            <div class="transport-row">
+              <button id="pauseBtn" class="btn btn-secondary" type="button" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="4" width="4" height="16" />
+                  <rect x="14" y="4" width="4" height="16" />
+                </svg>
+                <span id="pauseBtnLabel">Pause</span>
+              </button>
+
+              <button id="stopBtn" class="btn btn-secondary" type="button" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="1" />
+                </svg>
+                Stop
+              </button>
+            </div>
+          </div>
+
+          <div id="mediaModePanel" class="mode-panel hidden">
+            <input id="mediaFileInput" type="file" accept="audio/*,video/*" hidden />
+            <div id="mediaDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose audio or video file">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span class="dropzone-title">Choose or drop audio / video</span>
+              <span class="dropzone-sub">MP3, WAV, M4A, OGG, MP4, WebM, MOV</span>
+            </div>
+
+            <div id="mediaPreviewBox" class="media-preview-box hidden">
+              <div class="media-file-meta">
+                <span id="mediaFileName" class="media-file-name"></span>
+                <span id="mediaFileSize"></span>
+              </div>
+              <audio id="audioPreview" class="media-player hidden" controls></audio>
+              <video id="videoPreview" class="media-player hidden" controls></video>
+            </div>
+
+            <button id="transcribeFileBtn" class="btn btn-primary" type="button" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              Transcribe File
+            </button>
+
+            <div id="transcribeStatus" class="transcribe-status">Runs locally on your device with no paid API.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="languageSelect" class="field-label">Speech Language</label>
+            <select id="languageSelect" class="select">
+              <option value="en-IN">English (India)</option>
+              <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+              <option value="mr-IN">Marathi (मराठी)</option>
+              <option value="ta-IN">Tamil (தமிழ்)</option>
+              <option value="te-IN">Telugu (తెలుగు)</option>
+              <option value="bn-IN">Bengali (বাংলা)</option>
+              <option value="es-ES">Spanish (Español)</option>
+              <option value="fr-FR">French (Français)</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="timestampsToggle" type="checkbox" checked />
+            <span>Include timestamps <span class="kbd">[00:00]</span></span>
+          </label>
+
+          <div class="stats-grid" aria-label="Transcript statistics">
+            <div class="stat-item">
+              <span id="wordCount" class="stat-value">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-item">
+              <span id="charCount" class="stat-value">0</span>
+              <span class="stat-label">Chars</span>
+            </div>
+            <div class="stat-item">
+              <span id="timerDisplay" class="stat-value">00:00</span>
+              <span class="stat-label">Time</span>
+            </div>
+          </div>
+
+          <div class="commands-box">
+            <strong>Voice Punctuation Commands</strong>
+            <div class="commands-list">
+              <span class="command-chip">"full stop" → .</span>
+              <span class="command-chip">"comma" → ,</span>
+              <span class="command-chip">"question mark" → ?</span>
+              <span class="command-chip">"new line" → ↵</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Transcript Editor Panel -->
+        <section class="card editor-panel">
+          <div class="editor-top">
+            <div class="title-input-wrap">
+              <label for="transcriptTitle" class="field-label" style="display: block; margin-bottom: 0.35rem;">Transcript Title</label>
+              <input id="transcriptTitle" class="input" type="text" maxlength="120" placeholder="e.g., DBMS Lecture Notes - Unit 3" />
+            </div>
+            <span id="saveStateLabel" class="tag" style="align-self: flex-end; height: 38px;">Unsaved draft</span>
+          </div>
+
+          <div id="liveInterimBox" class="live-interim" aria-live="polite">
+            <span class="live-badge">Live</span>
+            <span id="liveInterimText">Spoken words will appear here while you speak...</span>
+          </div>
+
+          <div class="smart-toolbar" aria-label="Smart editing tools">
+            <div class="smart-toolbar-group">
+              <button id="smartCleanBtn" class="btn btn-secondary btn-sm" type="button" title="Remove filler words and fix spacing">
+                Smart Clean
+              </button>
+              <button id="smartSummaryBtn" class="btn btn-secondary btn-sm" type="button" title="Generate quick summary, action items, and keywords">
+                Smart Summary
+              </button>
+              <button id="findReplaceToggleBtn" class="btn btn-secondary btn-sm" type="button">
+                Find &amp; Replace
+              </button>
+              <button id="undoEditBtn" class="btn btn-secondary btn-sm" type="button" disabled>
+                Undo
+              </button>
+            </div>
+            <span id="readingTimeText" class="reading-time-pill">0 min read</span>
+          </div>
+
+          <div id="findReplaceBar" class="find-replace-bar hidden">
+            <input id="findInput" class="input" type="text" placeholder="Find word or phrase..." aria-label="Find text" />
+            <input id="replaceInput" class="input" type="text" placeholder="Replace with..." aria-label="Replace text" />
+            <span id="findMatchCount" class="match-count">0 matches</span>
+            <button id="replaceAllBtn" class="btn btn-primary btn-sm" type="button">Replace All</button>
+          </div>
+
+          <div id="smartSummaryCard" class="smart-summary-card hidden" aria-live="polite">
+            <div class="smart-summary-head">
+              <h3>Smart Summary &amp; Key Takeaways</h3>
+              <div class="action-group">
+                <button id="copySummaryBtn" class="btn btn-secondary btn-sm" type="button">Copy Summary</button>
+                <button id="insertSummaryBtn" class="btn btn-primary btn-sm" type="button">Add to Note</button>
+                <button id="closeSummaryBtn" class="btn btn-secondary btn-sm" type="button">Close</button>
+              </div>
+            </div>
+            <div id="smartSummaryBody"></div>
+          </div>
+
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.45rem; flex-wrap: wrap;">
+              <label for="transcriptBox" class="field-label" id="transcriptAreaLabel">Editable Transcript</label>
+              <div id="editorViewTabs" class="editor-view-tabs hidden" role="tablist" aria-label="Transcript view">
+                <button id="syncedViewBtn" class="editor-view-tab active" type="button" role="tab" aria-selected="true">Synced Playback</button>
+                <button id="editViewBtn" class="editor-view-tab" type="button" role="tab" aria-selected="false">Edit Text</button>
+              </div>
+            </div>
+            <div id="syncedTranscriptBox" class="synced-transcript hidden" aria-live="off"></div>
+            <textarea
+              id="transcriptBox"
+              class="transcript-box"
+              placeholder="Click the microphone button (or press Ctrl + Space) and start speaking. You can also type or fix words here anytime."
+            ></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <div class="action-group">
+              <button id="copyBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                Copy
+              </button>
+
+              <button id="downloadTxtBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download .txt
+              </button>
+
+              <button id="downloadPdfBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Download .pdf
+              </button>
+
+              <button id="downloadSrtBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <line x1="6" y1="12" x2="18" y2="12" />
+                  <line x1="6" y1="16" x2="14" y2="16" />
+                </svg>
+                Download .srt
+              </button>
+
+              <button id="clearBtn" class="btn btn-danger btn-sm" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+                Clear
+              </button>
+            </div>
+
+            <button id="saveBtn" class="btn btn-primary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              Save Transcript
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>VaakLipi · College Minor Project</span>
+      <span>Built with Web Speech API, Express &amp; SQLite (Best in Chrome or Edge)</span>
+    </div>
+  </footer>
+
+  <script src="/js/export.js"></script>
+  <script src="/js/recorder.js"></script>
+</body>
+</html>
